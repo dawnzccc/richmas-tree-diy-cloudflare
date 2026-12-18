@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#020806" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+    <meta name="description" content="Merry Christmas" />
+    <title>Merry Christmas</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <main class="experience" id="experience" data-state="closed">
+      <div class="space-stage" id="spaceStage">
+        <canvas class="night-sky" id="sceneCanvas" aria-hidden="true"></canvas>
+
+        <div
+          class="hotspot-layer"
+          id="hotspotLayer"
+          aria-label="圣诞树装饰"
+        ></div>
+      </div>
+
+      <div class="night-vignette" aria-hidden="true"></div>
+      <div class="bloom" id="bloom" aria-hidden="true"></div>
+
+      <section class="intro" id="intro" aria-label="圣诞贺卡开场">
+        <div class="intro__content">
+          <div class="intro__gift" aria-hidden="true">
+            <span class="intro__gift-glow"></span>
+            <span class="intro__gift-beam"></span>
+            <img
+              class="intro__gift-layer intro__gift-layer--inside"
+              src="./assets/images/gifts/gift-inside.png"
+              alt=""
+            />
+            <img
+              class="intro__gift-layer intro__gift-layer--closed"
+              src="./assets/images/gifts/gift-red-green.png"
+              alt=""
+            />
+            <span class="intro__gift-inside-glow"></span>
+            <img
+              class="intro__gift-layer intro__gift-layer--lid"
+              src="./assets/images/gifts/gift-lid.png"
+              alt=""
+            />
+            <span class="intro__gift-spark intro__gift-spark--one"></span>
+            <span class="intro__gift-spark intro__gift-spark--two"></span>
+            <span class="intro__gift-spark intro__gift-spark--three"></span>
+          </div>
+          <p class="intro__line intro__fade">请你收下</p>
+          <p class="intro__line intro__fade">一棵圣诞树</p>
+          <button class="intro__cta" id="startButton" type="button">
+            【点击查收】
+          </button>
+        </div>
+      </section>
+
+      <section class="scene-ui" id="sceneUi" aria-hidden="true">
+        <p class="scene-caption" id="sceneCaption">Merry Richmas to Momo</p>
+
+        <div class="utility-dock" aria-label="画面与音乐控制">
+          <button
+            class="icon-button zoom-toggle"
+            id="zoomToggle"
+            type="button"
+            aria-label="放大圣诞树"
+            title="放大圣诞树"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.2" />
+              <path d="m15.2 15.2 4.8 4.8M10.5 7.8v5.4M7.8 10.5h5.4" />
+            </svg>
+            <span class="zoom-toggle__value" id="zoomValue">1×</span>
+          </button>
+
+          <button
+            class="icon-button music-toggle"
+            id="musicToggle"
+            type="button"
+            aria-label="关闭 Jingle Bells 音乐"
+            aria-pressed="true"
+            title="关闭 Jingle Bells 音乐"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+              <path
+                class="music-toggle__waves"
+                d="M16 9.2c1.2 1.6 1.2 4 0 5.6M18.6 6.8c2.8 2.9 2.8 7.5 0 10.4"
+              />
+              <path
+                class="music-toggle__mute"
+                d="m16.2 9.2 5.2 5.6m0-5.6-5.2 5.6"
+              />
+            </svg>
+          </button>
+
+          <button
+            class="icon-button replay-button"
+            id="replay"
+            type="button"
+            aria-label="重新观看圣诞树"
+            title="重新观看"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7" />
+              <path d="M3 4v5h5" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="action-dock" aria-label="圣诞互动">
+          <button
+            class="action-button"
+            id="editBlessingButton"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5.5h16v11H9.2L4 20v-3.5V5.5Z" />
+              <path d="M8 9.5h8M8 12.8h5.4" />
+            </svg>
+            <span>写祝福</span>
+          </button>
+
+          <button
+            class="action-button"
+            id="editWishButton"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m4 20 4.3-1 10.9-10.9a2.2 2.2 0 0 0-3.1-3.1L5.2 15.9 4 20Z" />
+              <path d="m14.6 6.5 3.1 3.1" />
+            </svg>
+            <span>写贺卡</span>
+          </button>
+
+          <button
+            class="action-button"
+            id="uploadPhotoButton"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="15" rx="2.4" />
+              <circle cx="8.2" cy="10.1" r="1.7" />
+              <path d="m5.5 17 4.3-4.2 3 2.7 2.4-2.2 3.3 3.7" />
+            </svg>
+            <span>挂照片</span>
+          </button>
+          <button
+            class="action-button"
+            id="shareButton"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="18" cy="5" r="2.4" />
+              <circle cx="6" cy="12" r="2.4" />
+              <circle cx="18" cy="19" r="2.4" />
+              <path d="m8.1 10.9 7.7-4.6M8.1 13.1l7.7 4.6" />
+            </svg>
+            <span>分享</span>
+          </button>
+          <input
+            class="sr-only"
+            id="photoInput"
+            type="file"
+            accept="image/*"
+            tabindex="-1"
+          />
+        </div>
+      </section>
+
+      <section class="modal" id="blessingModal" aria-hidden="true">
+        <button
+          class="modal__backdrop"
+          id="blessingBackdrop"
+          type="button"
+          aria-label="关闭祝福编辑"
+        ></button>
+
+        <div
+          class="modal__panel blessing-modal__panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="blessingModalTitle"
+        >
+          <button
+            class="modal__close"
+            id="blessingClose"
+            type="button"
+            aria-label="关闭祝福编辑"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+
+          <h2 class="modal__title" id="blessingModalTitle">
+            给TA送去祝福
+          </h2>
+
+          <form class="blessing-form" id="blessingForm">
+            <label class="blessing-field">
+              <span class="sr-only">圣诞树下祝福文案</span>
+              <input
+                id="blessingInput"
+                type="text"
+                maxlength="90"
+                autocomplete="off"
+                placeholder="Merry Richmas to Momo"
+              />
+            </label>
+            <div class="form-actions">
+              <button
+                class="secondary-button"
+                id="blessingCancel"
+                type="button"
+              >
+                取消
+              </button>
+              <button class="primary-button" type="submit">保存祝福</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="modal" id="wishModal" aria-hidden="true">
+        <button
+          class="modal__backdrop"
+          id="wishBackdrop"
+          type="button"
+          aria-label="关闭祝福贺卡"
+        ></button>
+
+        <div
+          class="modal__panel wish-modal__panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="wishModalTitle"
+        >
+          <button
+            class="modal__close"
+            id="wishClose"
+            type="button"
+            aria-label="关闭祝福贺卡"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+
+          <h2 class="modal__title" id="wishModalTitle">心愿卡</h2>
+
+          <div class="wish-view" id="wishView">
+            <p class="wish-view__to" id="wishTo">To Momo</p>
+            <p class="wish-view__message" id="wishMessage">
+              金够拜 金够拜<br />
+              祝你平安富贵发大财
+            </p>
+            <p class="wish-view__from" id="wishFrom">From Coco</p>
+            <button class="text-button" id="wishEditFromView" type="button">
+              编辑贺卡
+            </button>
+          </div>
+
+          <form class="wish-form" id="wishForm" hidden>
+            <label class="field">
+              <span>To</span>
+              <input
+                id="wishToInput"
+                type="text"
+                maxlength="40"
+                autocomplete="off"
+                placeholder="Momo"
+              />
+            </label>
+            <label class="field">
+              <span>祝福文案</span>
+              <textarea
+                id="wishMessageInput"
+                rows="4"
+                maxlength="180"
+                placeholder="金够拜 金够拜&#10;祝你平安富贵发大财"
+              ></textarea>
+            </label>
+            <label class="field">
+              <span>From</span>
+              <input
+                id="wishFromInput"
+                type="text"
+                maxlength="40"
+                autocomplete="off"
+                placeholder="Coco"
+              />
+            </label>
+            <div class="form-actions">
+              <button
+                class="secondary-button"
+                id="wishCancel"
+                type="button"
+              >
+                取消
+              </button>
+              <button class="primary-button" type="submit">保存祝福</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="modal" id="photoModal" aria-hidden="true">
+        <button
+          class="modal__backdrop"
+          id="photoBackdrop"
+          type="button"
+          aria-label="关闭纪念照片"
+        ></button>
+
+        <div
+          class="modal__panel photo-modal__panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="photoModalTitle"
+        >
+          <button
+            class="modal__close"
+            id="photoClose"
+            type="button"
+            aria-label="关闭纪念照片"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+          <h2 class="modal__title" id="photoModalTitle">纪念照片</h2>
+          <div class="polaroid-large">
+            <img
+              id="photoPreview"
+              src="./assets/images/photos/default-photo.png"
+              alt="圣诞纪念照片"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="modal" id="photoUploadModal" aria-hidden="true">
+        <button
+          class="modal__backdrop"
+          id="photoUploadBackdrop"
+          type="button"
+          aria-label="关闭挂照片窗口"
+        ></button>
+
+        <div
+          class="modal__panel photo-upload-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="photoUploadTitle"
+        >
+          <button
+            class="modal__close"
+            id="photoUploadClose"
+            type="button"
+            aria-label="关闭挂照片窗口"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+
+          <h2 class="modal__title" id="photoUploadTitle">挂照片</h2>
+
+          <div
+            class="photo-slot-tabs"
+            role="tablist"
+            aria-label="选择拍立得"
+          >
+            <button
+              class="photo-slot-tab is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-slot="0"
+            >
+              拍立得 1
+            </button>
+            <button
+              class="photo-slot-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-slot="1"
+            >
+              拍立得 2
+            </button>
+            <button
+              class="photo-slot-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-slot="2"
+            >
+              拍立得 3
+            </button>
+          </div>
+
+          <div class="photo-upload-preview">
+            <img
+              id="photoUploadPreview"
+              src="./assets/images/photos/default-photo.png"
+              alt="当前拍立得照片"
+            />
+          </div>
+
+          <div class="photo-upload-actions">
+            <button
+              class="primary-button"
+              id="choosePhotoButton"
+              type="button"
+            >
+              选择照片
+            </button>
+            <button
+              class="secondary-button"
+              id="photoUploadDone"
+              type="button"
+            >
+              完成
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="modal" id="shareModal" aria-hidden="true">
+        <button
+          class="modal__backdrop"
+          id="shareBackdrop"
+          type="button"
+          aria-label="关闭分享窗口"
+        ></button>
+
+        <div
+          class="modal__panel share-modal__panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="shareModalTitle"
+        >
+          <button
+            class="modal__close"
+            id="shareClose"
+            type="button"
+            aria-label="关闭分享窗口"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+
+          <h2 class="modal__title" id="shareModalTitle">分享圣诞贺卡</h2>
+
+          <div class="share-state" id="shareLoading">
+            <span class="share-spinner" aria-hidden="true"></span>
+            <p>正在生成分享链接…</p>
+          </div>
+
+          <div class="share-state share-state--error" id="shareError" hidden>
+            <p id="shareErrorText"></p>
+            <button class="secondary-button" id="shareRetry" type="button">
+              重新生成
+            </button>
+          </div>
+
+          <div class="share-ready" id="shareReady" hidden>
+            <p class="share-hint">好友打开后会直接看到你定制的圣诞树</p>
+            <div class="share-qr-frame">
+              <canvas
+                id="shareQrCanvas"
+                width="252"
+                height="252"
+                aria-label="分享二维码"
+              ></canvas>
+            </div>
+            <p class="share-code">
+              分享码 <strong id="shareCode"></strong>
+            </p>
+            <div class="share-link-row">
+              <input
+                id="shareLinkInput"
+                type="text"
+                readonly
+                aria-label="分享链接"
+              />
+              <button class="primary-button" id="copyShareLink" type="button">
+                复制链接
+              </button>
+            </div>
+            <div class="share-actions">
+              <button
+                class="secondary-button"
+                id="shareNative"
+                type="button"
+                hidden
+              >
+                系统分享
+              </button>
+              <button
+                class="secondary-button"
+                id="downloadQr"
+                type="button"
+              >
+                保存二维码
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="shared-loading" id="sharedLoading" hidden>
+        <span class="share-spinner" aria-hidden="true"></span>
+        <p>正在打开专属圣诞贺卡…</p>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <p class="sr-only" id="status" aria-live="polite"></p>
+    </main>
+
+    <noscript>
+      <p class="noscript">Merry Christmas</p>
+    </noscript>
+
+    <script src="./js/vendor/qrcode.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </body>
+</html>
