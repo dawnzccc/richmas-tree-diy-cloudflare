@@ -96,7 +96,6 @@
   const ZOOM_LEVELS = [1, 1.55, 2.15];
   const PHOTO_SRC = "./assets/images/photos/default-photo.png";
   const WISH_CARD_SRC = "./assets/images/decorations/wish-card.png";
-  const BLESSING_STORAGE_KEY = "xmas-card-blessing-v1";
   const DEFAULT_BLESSING = "Merry Richmas to Momo";
   const PENDANT_SOURCES = {
     nutcracker: "./assets/images/decorations/nutcracker.png",
@@ -3490,6 +3489,10 @@
     }, 2200);
   }
 
+  function isSharedView() {
+    return root.dataset.view === "shared";
+  }
+
   function openModal(modal, focusTarget, trigger) {
     if (state.activeModal && state.activeModal !== modal.id) {
       closeModal(document.getElementById(state.activeModal), false);
@@ -3543,26 +3546,7 @@
   }
 
   function loadBlessing() {
-    try {
-      const stored = window.localStorage.getItem(BLESSING_STORAGE_KEY);
-      if (stored) {
-        return normalizeBlessing(JSON.parse(stored));
-      }
-    } catch {
-      // Fall back to the demo blessing when storage is unavailable.
-    }
     return DEFAULT_BLESSING;
-  }
-
-  function saveBlessing() {
-    try {
-      window.localStorage.setItem(
-        BLESSING_STORAGE_KEY,
-        JSON.stringify(state.blessing),
-      );
-    } catch {
-      // The current session still keeps the edited blessing without storage.
-    }
   }
 
   function renderBlessing() {
@@ -3630,6 +3614,9 @@
   }
 
   function openBlessingEditor(trigger) {
+    if (isSharedView()) {
+      return;
+    }
     blessingInput.value = state.blessing;
     openModal(
       blessingModal,
@@ -3641,7 +3628,6 @@
   function handleBlessingSubmit(event) {
     event.preventDefault();
     state.blessing = normalizeBlessing(blessingInput.value);
-    saveBlessing();
     renderBlessing();
     closeModal(blessingModal, true);
     showToast("祝福已保存");
@@ -3665,26 +3651,7 @@
   }
 
   function loadWish() {
-    try {
-      const stored = window.localStorage.getItem("xmas-card-wish-v1");
-      if (stored) {
-        return normalizeWish(JSON.parse(stored));
-      }
-    } catch {
-      // Fall back to the demo wish when storage is unavailable.
-    }
     return { ...DEFAULT_WISH };
-  }
-
-  function saveWish() {
-    try {
-      window.localStorage.setItem(
-        "xmas-card-wish-v1",
-        JSON.stringify(state.wish),
-      );
-    } catch {
-      // The current session still keeps the edited wish without storage.
-    }
   }
 
   function renderWish() {
@@ -3721,6 +3688,9 @@
   }
 
   function openWishEditor(trigger, returnToView = false) {
+    if (isSharedView()) {
+      return;
+    }
     state.wishReturnToView = returnToView;
     setWishModalMode(true);
     if (wishModal.classList.contains("is-open")) {
@@ -3751,7 +3721,6 @@
       message: wishMessageInput.value,
       from: wishFromInput.value,
     });
-    saveWish();
     renderWish();
     state.wishReturnToView = false;
     closeModal(wishModal, true);
@@ -3783,6 +3752,9 @@
   }
 
   function openPhotoUploadModal(trigger) {
+    if (isSharedView()) {
+      return;
+    }
     state.activeUploadSlot = 0;
     updatePhotoUploadModal();
     openModal(
@@ -4056,6 +4028,9 @@
   }
 
   function openShareModal(trigger) {
+    if (isSharedView()) {
+      return;
+    }
     openModal(shareModal, shareClose, trigger || shareButton);
     generateShareCard();
   }
@@ -4507,6 +4482,11 @@
   });
 
   async function initializeExperience() {
+    const sharedCode = getSharedCodeFromLocation();
+    if (sharedCode) {
+      root.dataset.view = "shared";
+    }
+
     state.blessing = loadBlessing();
     renderBlessing();
     state.wish = loadWish();
@@ -4515,7 +4495,6 @@
     resizeScene();
     window.requestAnimationFrame(frame);
 
-    const sharedCode = getSharedCodeFromLocation();
     if (!sharedCode) {
       return;
     }
