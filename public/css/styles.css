@@ -665,6 +665,11 @@ button {
   transform: translate(-50%, 0);
 }
 
+.experience[data-view="shared"] .action-dock,
+.experience[data-view="shared"] #wishEditFromView {
+  display: none;
+}
+
 .action-button {
   display: inline-flex;
   min-height: 42px;
